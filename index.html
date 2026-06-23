@@ -1,53 +1,97 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Northstar Goods</title>
-    <link rel="stylesheet" href="/styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Communication App</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="#/">Northstar Goods</a>
-      <nav>
-        <a href="#/">Shop</a>
-        <a href="#/orders">Orders</a>
-        <button class="cart-button" data-open-cart>Cart <span data-cart-count>0</span></button>
-      </nav>
-    </header>
+    <main class="app-shell">
+      <section class="auth-panel" id="authPanel">
+        <div>
+          <h1>Real-Time Communication App</h1>
+          <p class="lede">A video conferencing and collaboration tool.</p>
+        </div>
 
-    <main id="app"></main>
+        <form id="authForm" class="auth-form">
+          <label>
+            Username
+            <input id="username" name="username" minlength="3" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input id="password" name="password" type="password" minlength="6" autocomplete="current-password" required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit" data-mode="login">Log in</button>
+            <button type="button" id="registerButton">Register</button>
+          </div>
+          <p id="authStatus" class="status"></p>
+        </form>
+      </section>
 
-    <aside class="cart-drawer" aria-hidden="true">
-      <div class="cart-header">
-        <h2>Cart</h2>
-        <button class="icon-button" data-close-cart aria-label="Close cart">x</button>
-      </div>
-      <div data-cart-items></div>
-      <div class="cart-footer">
-        <strong>Total <span data-cart-total>$0.00</span></strong>
-        <a class="primary-button" href="#/checkout">Checkout</a>
-      </div>
-    </aside>
-    <div class="scrim" data-close-cart></div>
+      <section class="workspace hidden" id="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Secure room</p>
+            <h1>Collaboration Studio</h1>
+          </div>
+          <form id="roomForm" class="room-form">
+            <input id="roomId" value="team-room" aria-label="Room name" />
+            <button type="submit">Join</button>
+          </form>
+        </header>
 
-    <template id="product-card-template">
-      <article class="product-card">
-        <a data-link>
-          <img data-image alt="">
-          <div class="product-card-body">
-            <span data-category></span>
-            <h3 data-name></h3>
-            <p data-description></p>
-            <div class="product-card-footer">
-              <strong data-price></strong>
-              <button data-add>Add to cart</button>
+        <section class="meeting-grid">
+          <section class="video-stage">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div id="remoteVideos" class="remote-videos"></div>
+            <div class="call-controls">
+              <button id="cameraButton">Camera</button>
+              <button id="micButton">Mic</button>
+              <button id="screenButton">Share screen</button>
+              <button id="hangupButton">Hang up</button>
+            </div>
+          </section>
+
+          <aside class="side-panel">
+            <section>
+              <h2>People</h2>
+              <ul id="peopleList" class="people-list"></ul>
+            </section>
+
+            <section class="chat-panel">
+              <h2>Encrypted chat</h2>
+              <div id="messages" class="messages"></div>
+              <form id="chatForm" class="chat-form">
+                <input id="chatInput" placeholder="Message everyone" autocomplete="off" />
+                <button type="submit">Send</button>
+              </form>
+            </section>
+
+            <section class="file-panel">
+              <h2>File sharing</h2>
+              <input id="fileInput" type="file" />
+              <div id="filesList" class="files-list"></div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="whiteboard-panel">
+          <div class="section-heading">
+            <h2>Whiteboard</h2>
+            <div class="board-tools">
+              <input id="colorPicker" type="color" value="#111827" aria-label="Brush color" />
+              <input id="brushSize" type="range" min="2" max="18" value="5" aria-label="Brush size" />
+              <button id="clearBoard">Clear</button>
             </div>
           </div>
-        </a>
-      </article>
-    </template>
+          <canvas id="whiteboard" width="1200" height="420"></canvas>
+        </section>
+      </section>
+    </main>
 
-    <script src="/app.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>

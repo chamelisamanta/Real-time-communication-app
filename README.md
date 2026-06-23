@@ -1,34 +1,34 @@
-# Simple E-commerce Store
-A basic full-stack e-commerce web application built with HTML, CSS, JavaScript, Node.js, and SQLite. This project allows users to browse products, view product details, add items to a cart, register/login, and place orders.
+# Real-Time Communication App
+
+A runnable video conferencing and collaboration tool based on the task screenshot.
 
 ## Features
-- Product listing page
-- Product details page
-- Shopping cart functionality
-- User registration and login
-- Checkout and order processing
-- Order history
-- SQLite database for products, users, and orders
-- Responsive user interface
 
-## Tech Stack
-- HTML
-- CSS
-- JavaScript
-- Node.js
-- SQLite
+- Multi-user video calling with WebRTC
+- Screen sharing
+- Realtime chat and room presence with native Server-Sent Events
+- File sharing announcements
+- Collaborative whiteboard drawing
+- JWT-based user authentication
+- AES-GCM encryption for chat payloads in the browser
 
-## How to Run
-1. Open the project folder in VS Code.
-2. Run the server:
+## Run
+
 ```bash
-node server.js
+npm install
+npm start
+```
 
-3. Open this URL in your browser:
+There are no external npm dependencies, so `npm install` is optional.
+
+Open:
+
+```text
 http://localhost:3000
+```
 
-Important Note
-Do not run this project using Live Server. Live Server only opens static HTML files, but this project needs the Node.js backend to handle products, cart, login, checkout, and orders.
+Create two users in two browser tabs, join the same room, and allow camera/microphone permissions to test the call.
 
-Always start the project with: node server.js
+## Notes
 
+This is a demo implementation. For production, replace the in-memory user store with a database, set a strong `JWT_SECRET`, add HTTPS, persist files to object storage, and use a TURN server for reliable WebRTC connections across restrictive networks.
