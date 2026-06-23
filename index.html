@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Northstar Goods</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/">Northstar Goods</a>
+      <nav>
+        <a href="#/">Shop</a>
+        <a href="#/orders">Orders</a>
+        <button class="cart-button" data-open-cart>Cart <span data-cart-count>0</span></button>
+      </nav>
+    </header>
+
+    <main id="app"></main>
+
+    <aside class="cart-drawer" aria-hidden="true">
+      <div class="cart-header">
+        <h2>Cart</h2>
+        <button class="icon-button" data-close-cart aria-label="Close cart">x</button>
+      </div>
+      <div data-cart-items></div>
+      <div class="cart-footer">
+        <strong>Total <span data-cart-total>$0.00</span></strong>
+        <a class="primary-button" href="#/checkout">Checkout</a>
+      </div>
+    </aside>
+    <div class="scrim" data-close-cart></div>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <a data-link>
+          <img data-image alt="">
+          <div class="product-card-body">
+            <span data-category></span>
+            <h3 data-name></h3>
+            <p data-description></p>
+            <div class="product-card-footer">
+              <strong data-price></strong>
+              <button data-add>Add to cart</button>
+            </div>
+          </div>
+        </a>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

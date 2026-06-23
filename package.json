@@ -1,0 +1,10 @@
+{
+  "name": "simple-ecommerce-store",
+  "version": "1.0.0",
+  "description": "A basic e-commerce store with product listings, cart, auth, and order processing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
